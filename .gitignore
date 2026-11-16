@@ -1,0 +1,29 @@
+# Dépendances
+node_modules/
+
+# Build Vite
+dist/
+dist-ssr/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Outils locaux
+.claude/
