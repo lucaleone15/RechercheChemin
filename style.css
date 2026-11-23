@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+}
+
+canvas {
+  display: block;
+  width: 100dvw;
+  height: 100dvh;
+  background: black;
+  touch-action: none;
+}
