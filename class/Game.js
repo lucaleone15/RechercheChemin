@@ -69,7 +69,9 @@ export default class Game {
 
     this.terrain.flowFieldTo(cell.row, cell.col);
 
-    const reachable = this.terrain.hasPathFrom(this.circle.cell);
+    // Déjà à destination : rien à faire. Sinon, un chemin existe-t-il ?
+    const reachable =
+      this.circle.isOn(cell) || this.terrain.hasPathFrom(this.circle.cell);
     this.destination = { cell, reachable };
     if (reachable) this.circle.followFlow();
   }

@@ -59,6 +59,6 @@ lib/
 
 Deux personnalisations, accessibles par les contrôles en haut à gauche.
 
-**Flèches du flot.** Un interrupteur affiche, sur chaque case accessible, une flèche orientée vers la case suivante du chemin. On voit ainsi la `flowMap` calculée par le BFS converger vers la destination en contournant les murs. `TerrainRenderer2D.drawFlow` lit la `flowMap` uniquement par `getNextCell` et `isDestination`, sans connaître sa structure interne. `Game.setFlowVisible` reçoit l'état de l'interrupteur. Le style (couleur, épaisseur, longueur) est dans `CONFIG.flow`.
+**Flèches du flot.** Un interrupteur affiche, sur chaque case accessible, une flèche orientée vers la case suivante du chemin. On voit ainsi la `flowMap` calculée par le BFS converger vers la destination en contournant les murs. `TerrainRenderer2D.drawFlow` lit la `flowMap` uniquement par `getNextCell`, sans connaître sa structure interne. `Game.setFlowVisible` reçoit l'état de l'interrupteur. Le style (couleur, épaisseur, longueur) est dans `CONFIG.flow`.
 
 **Bouton « Nouveau terrain ».** Il génère un autre terrain, replace le cercle sur une case libre et efface la destination. `Game.newTerrain` annule d'abord les tweens en cours (un trajet interrompu ne continue pas sur l'ancien terrain), puis recrée le terrain, le renderer et le cercle. Les tweens et l'écoute des clics sont créés une seule fois dans le constructeur, pour ne pas dupliquer les écouteurs.

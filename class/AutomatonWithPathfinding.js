@@ -32,44 +32,41 @@ export default class AutomatonWithPathfinding extends Automaton {
 
   initFlowMap() {
     this.flowMap = Array.from({ length: this.rows }, () =>
-      Array(this.cols).fill(null),
+      Array(this.cols).fill(false),
     );
   }
 
   // Parcours en largeur depuis la destination.
-  // flowMap[row][col] = case suivante vers la destination (elle-même pour la
-  // destination), ou null pour un mur ou une case inaccessible.
+  // flowMap[row][col] = case suivante vers la destination, ou false s'il n'y en
+  // a pas : à destination, sur un mur ou sur une case inaccessible.
   flowFieldTo(row, col) {
     this.initFlowMap();
     const destination = { row, col };
     // File des cases à visiter (la "frontière" du parcours en largeur)
     const cellsToVisit = [destination];
+    // Marquée visitée pendant l'exploration, remise à false à la fin
     this.flowMap[row][col] = destination;
 
     for (let index = 0; index < cellsToVisit.length; index++) {
       const cell = cellsToVisit[index];
 
       for (const next of this.getWalkableNeighbors(cell)) {
-        if (this.flowMap[next.row][next.col] !== null) continue;
+        if (this.flowMap[next.row][next.col] !== false) continue;
         // On retient d'où on vient : c'est le prochain pas vers la destination
         this.flowMap[next.row][next.col] = cell;
         cellsToVisit.push(next);
       }
     }
+    this.flowMap[row][col] = false;
   }
 
-  // Case suivante vers la destination, ou null s'il n'y a aucun chemin
+  // Case suivante vers la destination, ou false s'il n'y en a pas
   getNextCell({ row, col }) {
-    return this.flowMap?.[row][col] ?? null;
+    return this.flowMap?.[row][col] ?? false;
   }
 
   hasPathFrom(cell) {
-    return this.getNextCell(cell) !== null;
-  }
-
-  isDestination(cell) {
-    const next = this.getNextCell(cell);
-    return next !== null && next.row === cell.row && next.col === cell.col;
+    return this.getNextCell(cell) !== false;
   }
 
   getRandomFreeCell() {

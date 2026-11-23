@@ -15,6 +15,10 @@ export default class CircleOnGrid extends Circle {
     return this.moveTween !== null;
   }
 
+  isOn({ row, col }) {
+    return this.cell.row === row && this.cell.col === col;
+  }
+
   followFlow() {
     if (this.isMoving) return;
     this.moveToNextCell();
@@ -23,7 +27,8 @@ export default class CircleOnGrid extends Circle {
   // Anime le cercle vers la case suivante, puis enchaîne jusqu'à la destination
   moveToNextCell() {
     const nextCell = this.terrain.getNextCell(this.cell);
-    if (nextCell === null || this.terrain.isDestination(this.cell)) {
+    // Plus de case suivante : on est arrivé (ou aucun chemin)
+    if (nextCell === false) {
       this.moveTween = null;
       return;
     }

@@ -85,7 +85,7 @@ export default class TerrainRenderer2D {
     this.terrain.getMatrix2D().forEach((row, col) => {
       const cell = { row, col };
       const nextCell = this.terrain.getNextCell(cell);
-      if (nextCell === null || this.terrain.isDestination(cell)) return;
+      if (nextCell === false) return;
       this.drawArrow(cell, nextCell);
     });
   }
