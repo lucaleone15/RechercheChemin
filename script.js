@@ -12,6 +12,10 @@ flowToggle.addEventListener("change", () =>
   game.setFlowVisible(flowToggle.checked),
 );
 
+document
+  .getElementById("new-terrain")
+  .addEventListener("click", () => game.newTerrain());
+
 MainLoop.setUpdate((dt) => game.update(dt))
   .setDraw(() => game.draw())
   .start();

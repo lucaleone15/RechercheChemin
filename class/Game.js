@@ -7,43 +7,52 @@ import Tweens from "./Tweens.js";
 export default class Game {
   constructor(canvas, config) {
     this.ctx = canvas.getContext("2d");
-
-    const rows = Math.floor(canvas.height / config.cellSize);
-    const cols = Math.floor(canvas.width / config.cellSize);
-    this.terrain = new TerrainGenerator(config.terrain).generate(rows, cols);
-
-    this.renderer = new TerrainRenderer2D({
-      terrain: this.terrain,
-      ctx: this.ctx,
-      cellSize: config.cellSize,
-      freeColor: config.terrain.freeColor,
-      wallColor: config.terrain.wallColor,
-      destinationStyle: config.destination,
-      flowStyle: config.flow,
-    });
-
+    this.config = config;
     this.tweens = new Tweens();
+    this.showFlow = false;
 
-    this.destination = null;
-
-    this.circle = this.createCircle(config);
+    this.newTerrain();
 
     new PointerInput(canvas, (position) => this.onPress(position));
-
-    this.showFlow = false;
   }
 
-  createCircle(config) {
+  newTerrain() {
+    this.tweens.deleteAll(); // arrête un éventuel trajet en cours
+    this.terrain = this.createTerrain();
+    this.renderer = this.createRenderer();
+    this.destination = null;
+    this.circle = this.createCircle();
+  }
+
+  createTerrain() {
+    const rows = Math.floor(this.ctx.canvas.height / this.config.cellSize);
+    const cols = Math.floor(this.ctx.canvas.width / this.config.cellSize);
+    return new TerrainGenerator(this.config.terrain).generate(rows, cols);
+  }
+
+  createRenderer() {
+    return new TerrainRenderer2D({
+      terrain: this.terrain,
+      ctx: this.ctx,
+      cellSize: this.config.cellSize,
+      freeColor: this.config.terrain.freeColor,
+      wallColor: this.config.terrain.wallColor,
+      destinationStyle: this.config.destination,
+      flowStyle: this.config.flow,
+    });
+  }
+
+  createCircle() {
     const cell = this.terrain.getRandomFreeCell();
     return new CircleOnGrid({
       cell,
       position: this.renderer.cellCenter(cell),
-      radius: config.cellSize * config.circle.radiusRatio,
-      color: config.circle.color,
+      radius: this.config.cellSize * this.config.circle.radiusRatio,
+      color: this.config.circle.color,
       terrain: this.terrain,
       renderer: this.renderer,
       tweens: this.tweens,
-      speed: config.circle.speed,
+      speed: this.config.circle.speed,
     });
   }
 

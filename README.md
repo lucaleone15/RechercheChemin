@@ -32,11 +32,11 @@ class/
   Matrix2D.js                   matrice 2D (accès, voisinages)
   AutomatonWithPathfinding.js   hérite d'Automaton : cases libres, voisins accessibles, BFS, flowMap
   TerrainGenerator.js           génère un terrain (règle, générations) avec au moins une case libre
-  TerrainRenderer2D.js          dessin du terrain et de la destination, conversion cellule <-> canvas
+  TerrainRenderer2D.js          dessin du terrain, de la destination et des flèches du flot, conversion cellule <-> canvas
   Circle.js                     cercle (position Vector2D, rayon, couleur)
   CircleOnGrid.js               hérite de Circle : mémorise sa cellule, se déplace avec les tweens
   PointerInput.js               écoute des clics et touchers
-  Game.js                       relie le tout : choix de la destination, update, draw
+  Game.js                       relie le tout : choix de la destination, nouveau terrain, update, draw
   Vector2D.js                   vecteur 2D avec lerp (fourni)
   Tweens.js                     animations par interpolation (fourni)
 lib/
@@ -55,6 +55,10 @@ lib/
 | Interactions | `PointerInput` |
 | Orchestration | `Game` |
 
-## Personnalisation
+## Personnalisations
 
-À compléter.
+Deux personnalisations, accessibles par les contrôles en haut à gauche.
+
+**Flèches du flot.** Un interrupteur affiche, sur chaque case accessible, une flèche orientée vers la case suivante du chemin. On voit ainsi la `flowMap` calculée par le BFS converger vers la destination en contournant les murs. `TerrainRenderer2D.drawFlow` lit la `flowMap` uniquement par `getNextCell` et `isDestination`, sans connaître sa structure interne. `Game.setFlowVisible` reçoit l'état de l'interrupteur. Le style (couleur, épaisseur, longueur) est dans `CONFIG.flow`.
+
+**Bouton « Nouveau terrain ».** Il génère un autre terrain, replace le cercle sur une case libre et efface la destination. `Game.newTerrain` annule d'abord les tweens en cours (un trajet interrompu ne continue pas sur l'ancien terrain), puis recrée le terrain, le renderer et le cercle. Les tweens et l'écoute des clics sont créés une seule fois dans le constructeur, pour ne pas dupliquer les écouteurs.
