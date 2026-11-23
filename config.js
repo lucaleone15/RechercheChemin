@@ -6,18 +6,20 @@ export const CONFIG = {
     generations: 8,
     birth: [6, 7, 8],
     survival: [3, 4, 5, 6, 7, 8],
-    freeColor: '#e8dcb5',
-    wallColor: '#2b2d42',
+    freeColor: "#e8dcb5",
+    wallColor: "#2b2d42",
   },
 
   circle: {
-    color: 'tomato',
-    radiusRatio: 0.35,   // rayon = cellSize * radiusRatio, pour tenir dans une case
-    speed: 0.2,          // pixels par milliseconde
+    color: "tomato",
+    radiusRatio: 0.35, // rayon = cellSize * radiusRatio, pour tenir dans une case
+    speed: 0.2, // pixels par milliseconde
   },
 
   destination: {
-    reachableColor: 'gold',
-    unreachableColor: 'crimson',
+    reachableColor: "gold",
+    unreachableColor: "crimson",
+    sizeRatio: 0.4, // taille du repère = cellSize * sizeRatio
+    lineWidth: 3, // épaisseur du trait, en pixels
   },
 };

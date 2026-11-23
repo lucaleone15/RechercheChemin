@@ -1,12 +1,20 @@
 import Vector2D from "./Vector2D.js";
 
 export default class TerrainRenderer2D {
-  constructor({ terrain, ctx, cellSize, freeColor, wallColor }) {
+  constructor({
+    terrain,
+    ctx,
+    cellSize,
+    freeColor,
+    wallColor,
+    destinationStyle,
+  }) {
     this.terrain = terrain;
     this.ctx = ctx;
     this.cellSize = cellSize;
     this.freeColor = freeColor;
     this.wallColor = wallColor;
+    this.destinationStyle = destinationStyle;
   }
 
   clear() {
@@ -40,5 +48,27 @@ export default class TerrainRenderer2D {
     const col = Math.floor(x / this.cellSize);
     if (!this.terrain.matrix.isValidIndex(row, col)) return null;
     return { row, col };
+  }
+
+  drawDestination(cell, reachable) {
+    const center = this.cellCenter(cell);
+    const style = this.destinationStyle;
+    const size = this.cellSize * style.sizeRatio;
+
+    this.ctx.lineWidth = style.lineWidth;
+    this.ctx.beginPath();
+
+    if (reachable) {
+      this.ctx.strokeStyle = style.reachableColor;
+      this.ctx.arc(center.x, center.y, size, 0, 2 * Math.PI);
+    } else {
+      this.ctx.strokeStyle = style.unreachableColor;
+      this.ctx.moveTo(center.x - size, center.y - size);
+      this.ctx.lineTo(center.x + size, center.y + size);
+      this.ctx.moveTo(center.x + size, center.y - size);
+      this.ctx.lineTo(center.x - size, center.y + size);
+    }
+
+    this.ctx.stroke();
   }
 }

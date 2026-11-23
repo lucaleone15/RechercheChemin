@@ -2,6 +2,7 @@ import TerrainGenerator from "./TerrainGenerator.js";
 import TerrainRenderer2D from "./TerrainRenderer2D.js";
 import CircleOnGrid from "./CircleOnGrid.js";
 import PointerInput from "./PointerInput.js";
+import Tweens from "./Tweens.js";
 
 export default class Game {
   constructor(canvas, config) {
@@ -17,7 +18,12 @@ export default class Game {
       cellSize: config.cellSize,
       freeColor: config.terrain.freeColor,
       wallColor: config.terrain.wallColor,
+      destinationStyle: config.destination,
     });
+
+    this.tweens = new Tweens();
+
+    this.destination = null;
 
     this.circle = this.createCircle(config);
 
@@ -31,6 +37,10 @@ export default class Game {
       position: this.renderer.cellCenter(cell),
       radius: config.cellSize * config.circle.radiusRatio,
       color: config.circle.color,
+      terrain: this.terrain,
+      renderer: this.renderer,
+      tweens: this.tweens,
+      speed: config.circle.speed,
     });
   }
 
@@ -40,23 +50,30 @@ export default class Game {
   }
 
   onPress(position) {
+    if (this.circle.isMoving) return;
     const cell = this.renderer.cellAt(position.x, position.y);
     if (!this.isValidDestination(cell)) return;
 
     this.terrain.flowFieldTo(cell.row, cell.col);
-    console.log(
-      "chemin possible :",
-      this.terrain.hasPathFrom(this.circle.cell),
-    );
+
+    const reachable = this.terrain.hasPathFrom(this.circle.cell);
+    this.destination = { cell, reachable };
+    if (reachable) this.circle.followFlow();
   }
 
   update(dt) {
-    // Vide pour l'instant : les tweens seront mises à jour ici (étape suivante)
+    this.tweens.update(dt);
   }
 
   draw() {
     this.renderer.clear();
     this.renderer.drawTerrain();
+    if (this.destination !== null) {
+      this.renderer.drawDestination(
+        this.destination.cell,
+        this.destination.reachable,
+      );
+    }
     this.circle.draw(this.ctx);
   }
 }
