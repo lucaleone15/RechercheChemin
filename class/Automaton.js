@@ -21,6 +21,12 @@ export default class Automaton {
     })
   }
 
+  // Chaque cellule devient vivante avec la probabilité prob (entre 0 et 1)
+  randomize(prob) {
+    this.aliveProbability = prob;
+    this.addRandomLive();
+  }
+
   isAlive(row, col) {
     return this.matrix.get(row, col) === 1;
   }
@@ -46,23 +52,6 @@ export default class Automaton {
 
   getMatrix2D() {
     return this.matrix;
-  }
-
-  getRules() {
-    return `B${[...this.birth].join("")}/S${[...this.survival].join("")}`;
-  }
-
-  setRules(rules) {
-    const [birth, survival] = rules.toUpperCase().split("/");
-    this.birth = new Set([...birth.slice(1)].map(Number));
-    this.survival = new Set([...survival.slice(1)].map(Number));
-  }
-
-  resize(rows, cols) {
-    this.rows = rows;
-    this.cols = cols;
-    this.matrix = new Matrix2D(rows, cols);
-    this.addRandomLive();
   }
 
 }

@@ -85,7 +85,7 @@ export default class Game {
   }
 
   draw() {
-    // Ordre de dessin : terrain, destination, puis cercle par-dessus
+    // Ordre de dessin : terrain, flèches, destination, puis cercle par-dessus
     this.renderer.clear();
     this.renderer.drawTerrain();
     if (this.showFlow) this.renderer.drawFlow();

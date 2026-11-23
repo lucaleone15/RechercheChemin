@@ -7,7 +7,7 @@ export default class TerrainGenerator {
 
   generate(rows, cols) {
     let terrain;
-    // Regénère tant que le terrain n'a aucune case libre
+    // Régénère tant que le terrain n'a aucune case libre
     do {
       terrain = this.generateOnce(rows, cols);
     } while (terrain.getRandomFreeCell() === null);
@@ -17,13 +17,8 @@ export default class TerrainGenerator {
   generateOnce(rows, cols) {
     const { aliveProbability, birth, survival, generations } =
       this.terrainConfig;
-    const terrain = new AutomatonWithPathfinding({
-      rows,
-      cols,
-      aliveProbability,
-      birth,
-      survival,
-    });
+    const terrain = new AutomatonWithPathfinding({ rows, cols, birth, survival });
+    terrain.randomize(aliveProbability);
     for (let generation = 0; generation < generations; generation++) {
       terrain.applyRule();
     }

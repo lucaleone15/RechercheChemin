@@ -27,5 +27,6 @@ export const CONFIG = {
     color: "rgba(0, 0, 0, 0.45)",
     lineWidth: 1.5,
     lengthRatio: 0.3, // demi-longueur de la flèche = cellSize * lengthRatio
+    headRatio: 0.6, // taille de la pointe = demi-longueur * headRatio
   },
 };

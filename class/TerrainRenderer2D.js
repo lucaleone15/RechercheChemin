@@ -95,7 +95,7 @@ export default class TerrainRenderer2D {
     const end = this.cellCenter(to);
     const angle = Math.atan2(end.y - start.y, end.x - start.x);
     const length = this.cellSize * this.flowStyle.lengthRatio;
-    const head = length * 0.6;
+    const head = length * this.flowStyle.headRatio;
 
     this.ctx.save();
     this.ctx.translate(start.x, start.y);
