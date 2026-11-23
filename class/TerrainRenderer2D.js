@@ -1,8 +1,8 @@
 import Vector2D from "./Vector2D.js";
 
-export default class StageRenderer2D {
-  constructor({ stage, ctx, cellSize, freeColor, wallColor }) {
-    this.stage = stage;
+export default class TerrainRenderer2D {
+  constructor({ terrain, ctx, cellSize, freeColor, wallColor }) {
+    this.terrain = terrain;
     this.ctx = ctx;
     this.cellSize = cellSize;
     this.freeColor = freeColor;
@@ -14,9 +14,9 @@ export default class StageRenderer2D {
     this.ctx.canvas.height = this.ctx.canvas.clientHeight;
   }
 
-  drawStage() {
-    this.stage.getMatrix2D().forEach((row, col) => {
-      this.ctx.fillStyle = this.stage.isAlive(row, col)
+  drawTerrain() {
+    this.terrain.getMatrix2D().forEach((row, col) => {
+      this.ctx.fillStyle = this.terrain.isAlive(row, col)
         ? this.freeColor
         : this.wallColor;
       this.ctx.fillRect(
@@ -38,7 +38,7 @@ export default class StageRenderer2D {
   cellAt(x, y) {
     const row = Math.floor(y / this.cellSize);
     const col = Math.floor(x / this.cellSize);
-    if (!this.stage.matrix.isValidIndex(row, col)) return null;
+    if (!this.terrain.matrix.isValidIndex(row, col)) return null;
     return { row, col };
   }
 }
