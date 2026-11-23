@@ -27,3 +27,6 @@ Thumbs.db
 
 # Outils locaux
 .claude/
+
+# Notes locales
+docs/
