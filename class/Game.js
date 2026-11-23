@@ -50,6 +50,7 @@ export default class Game {
   }
 
   onPress(position) {
+    // Pendant un trajet, les nouvelles destinations sont ignorées
     if (this.circle.isMoving) return;
     const cell = this.renderer.cellAt(position.x, position.y);
     if (!this.isValidDestination(cell)) return;
@@ -66,6 +67,7 @@ export default class Game {
   }
 
   draw() {
+    // Ordre de dessin : terrain, destination, puis cercle par-dessus
     this.renderer.clear();
     this.renderer.drawTerrain();
     if (this.destination !== null) {

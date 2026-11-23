@@ -1,6 +1,7 @@
 import Automaton from "./Automaton.js";
 import { randomInt } from "../lib/math.js";
 
+// Terrain : une cellule vivante est libre (sol), une cellule morte est un mur.
 export default class AutomatonWithPathfinding extends Automaton {
   constructor(options) {
     super(options);
@@ -12,6 +13,8 @@ export default class AutomatonWithPathfinding extends Automaton {
   }
 
   canMoveBetween(from, to) {
+    // En diagonale, les deux cases qui bordent le déplacement doivent être
+    // libres, pour ne pas couper le coin d'un mur.
     const isDiagonal = from.row !== to.row && from.col !== to.col;
     if (!isDiagonal) return true;
     return this.isFree(from.row, to.col) && this.isFree(to.row, from.col);
@@ -33,23 +36,29 @@ export default class AutomatonWithPathfinding extends Automaton {
     );
   }
 
+  // Parcours en largeur depuis la destination.
+  // flowMap[row][col] = case suivante vers la destination (elle-même pour la
+  // destination), ou null pour un mur ou une case inaccessible.
   flowFieldTo(row, col) {
     this.initFlowMap();
     const destination = { row, col };
-    const frontier = [destination];
+    // File des cases à visiter (la "frontière" du parcours en largeur)
+    const cellsToVisit = [destination];
     this.flowMap[row][col] = destination;
 
-    for (let index = 0; index < frontier.length; index++) {
-      const cell = frontier[index];
+    for (let index = 0; index < cellsToVisit.length; index++) {
+      const cell = cellsToVisit[index];
 
       for (const next of this.getWalkableNeighbors(cell)) {
         if (this.flowMap[next.row][next.col] !== null) continue;
+        // On retient d'où on vient : c'est le prochain pas vers la destination
         this.flowMap[next.row][next.col] = cell;
-        frontier.push(next);
+        cellsToVisit.push(next);
       }
     }
   }
 
+  // Case suivante vers la destination, ou null s'il n'y a aucun chemin
   getNextCell({ row, col }) {
     return this.flowMap?.[row][col] ?? null;
   }

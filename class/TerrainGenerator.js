@@ -7,6 +7,7 @@ export default class TerrainGenerator {
 
   generate(rows, cols) {
     let terrain;
+    // Regénère tant que le terrain n'a aucune case libre
     do {
       terrain = this.generateOnce(rows, cols);
     } while (terrain.getRandomFreeCell() === null);

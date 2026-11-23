@@ -17,6 +17,7 @@ export default class TerrainRenderer2D {
     this.destinationStyle = destinationStyle;
   }
 
+  // Réaffecter la taille du canvas l'efface
   clear() {
     this.ctx.canvas.width = this.ctx.canvas.clientWidth;
     this.ctx.canvas.height = this.ctx.canvas.clientHeight;
@@ -36,6 +37,7 @@ export default class TerrainRenderer2D {
     });
   }
 
+  // Case -> position du centre de la case sur le canvas
   cellCenter({ row, col }) {
     return new Vector2D({
       x: (col + 0.5) * this.cellSize,
@@ -43,10 +45,11 @@ export default class TerrainRenderer2D {
     });
   }
 
+  // Position sur le canvas -> case, ou null hors de la grille
   cellAt(x, y) {
     const row = Math.floor(y / this.cellSize);
     const col = Math.floor(x / this.cellSize);
-    if (!this.terrain.matrix.isValidIndex(row, col)) return null;
+    if (!this.terrain.getMatrix2D().isValidIndex(row, col)) return null;
     return { row, col };
   }
 
