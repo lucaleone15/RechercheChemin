@@ -19,6 +19,7 @@ export default class Game {
       freeColor: config.terrain.freeColor,
       wallColor: config.terrain.wallColor,
       destinationStyle: config.destination,
+      flowStyle: config.flow,
     });
 
     this.tweens = new Tweens();
@@ -28,6 +29,8 @@ export default class Game {
     this.circle = this.createCircle(config);
 
     new PointerInput(canvas, (position) => this.onPress(position));
+
+    this.showFlow = false;
   }
 
   createCircle(config) {
@@ -62,6 +65,10 @@ export default class Game {
     if (reachable) this.circle.followFlow();
   }
 
+  setFlowVisible(visible) {
+    this.showFlow = visible;
+  }
+
   update(dt) {
     this.tweens.update(dt);
   }
@@ -70,6 +77,7 @@ export default class Game {
     // Ordre de dessin : terrain, destination, puis cercle par-dessus
     this.renderer.clear();
     this.renderer.drawTerrain();
+    if (this.showFlow) this.renderer.drawFlow();
     if (this.destination !== null) {
       this.renderer.drawDestination(
         this.destination.cell,

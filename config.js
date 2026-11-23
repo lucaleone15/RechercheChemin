@@ -22,4 +22,10 @@ export const CONFIG = {
     sizeRatio: 0.4, // taille du repère = cellSize * sizeRatio
     lineWidth: 3, // épaisseur du trait, en pixels
   },
+
+  flow: {
+    color: "rgba(0, 0, 0, 0.45)",
+    lineWidth: 1.5,
+    lengthRatio: 0.3, // demi-longueur de la flèche = cellSize * lengthRatio
+  },
 };

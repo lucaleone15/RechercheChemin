@@ -8,6 +8,7 @@ export default class TerrainRenderer2D {
     freeColor,
     wallColor,
     destinationStyle,
+    flowStyle,
   }) {
     this.terrain = terrain;
     this.ctx = ctx;
@@ -15,6 +16,7 @@ export default class TerrainRenderer2D {
     this.freeColor = freeColor;
     this.wallColor = wallColor;
     this.destinationStyle = destinationStyle;
+    this.flowStyle = flowStyle;
   }
 
   // Réaffecter la taille du canvas l'efface
@@ -73,5 +75,38 @@ export default class TerrainRenderer2D {
     }
 
     this.ctx.stroke();
+  }
+
+  // Une flèche par case accessible, orientée vers la case suivante du chemin
+  drawFlow() {
+    this.ctx.strokeStyle = this.flowStyle.color;
+    this.ctx.lineWidth = this.flowStyle.lineWidth;
+
+    this.terrain.getMatrix2D().forEach((row, col) => {
+      const cell = { row, col };
+      const nextCell = this.terrain.getNextCell(cell);
+      if (nextCell === null || this.terrain.isDestination(cell)) return;
+      this.drawArrow(cell, nextCell);
+    });
+  }
+
+  drawArrow(from, to) {
+    const start = this.cellCenter(from);
+    const end = this.cellCenter(to);
+    const angle = Math.atan2(end.y - start.y, end.x - start.x);
+    const length = this.cellSize * this.flowStyle.lengthRatio;
+    const head = length * 0.6;
+
+    this.ctx.save();
+    this.ctx.translate(start.x, start.y);
+    this.ctx.rotate(angle);
+    this.ctx.beginPath();
+    this.ctx.moveTo(-length, 0);
+    this.ctx.lineTo(length, 0);
+    this.ctx.lineTo(length - head, -head);
+    this.ctx.moveTo(length, 0);
+    this.ctx.lineTo(length - head, head);
+    this.ctx.stroke();
+    this.ctx.restore();
   }
 }

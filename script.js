@@ -7,6 +7,11 @@ canvas.height = canvas.clientHeight;
 
 const game = new Game(canvas, CONFIG);
 
+const flowToggle = document.getElementById("toggle-flow");
+flowToggle.addEventListener("change", () =>
+  game.setFlowVisible(flowToggle.checked),
+);
+
 MainLoop.setUpdate((dt) => game.update(dt))
   .setDraw(() => game.draw())
   .start();
