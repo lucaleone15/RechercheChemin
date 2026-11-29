@@ -25,7 +25,7 @@ Puis ouvrir l'adresse affichée par Vite (en général `http://localhost:5173`).
 ```
 index.html
 style.css
-script.js                       point d'entrée : canvas, Game, MainLoop
+script.js                       point d'entrée : état de la partie, clic, update, draw, MainLoop
 config.js                       tailles, couleurs, vitesse, règles du terrain
 class/
   Automaton.js                  grille, règles B/S, génération suivante
@@ -36,7 +36,6 @@ class/
   Circle.js                     cercle (position Vector2D, rayon, couleur)
   CircleOnGrid.js               hérite de Circle : mémorise sa cellule, se déplace avec les tweens
   PointerInput.js               écoute des clics et touchers
-  Game.js                       relie le tout : choix de la destination, nouveau terrain, update, draw
   Vector2D.js                   vecteur 2D avec lerp (fourni)
   Tweens.js                     animations par interpolation (fourni)
 lib/
@@ -53,12 +52,12 @@ lib/
 | Dessin | `TerrainRenderer2D` |
 | Animation du trajet | `CircleOnGrid` (avec `Tweens`) |
 | Interactions | `PointerInput` |
-| Orchestration | `Game` |
+| Orchestration | `script.js` (fonctions, sans classe) |
 
 ## Personnalisations
 
 Deux personnalisations, accessibles par les contrôles en haut à gauche.
 
-**Flèches du flot.** Un interrupteur affiche, sur chaque case accessible, une flèche orientée vers la case suivante du chemin. On voit ainsi la `flowMap` calculée par le BFS converger vers la destination en contournant les murs. `TerrainRenderer2D.drawFlow` lit la `flowMap` uniquement par `getNextCell`, sans connaître sa structure interne. `Game.setFlowVisible` reçoit l'état de l'interrupteur. Le style (couleur, épaisseur, longueur) est dans `CONFIG.flow`.
+**Flèches du flot.** Un interrupteur affiche, sur chaque case accessible, une flèche orientée vers la case suivante du chemin. On voit ainsi la `flowMap` calculée par le BFS converger vers la destination en contournant les murs. `TerrainRenderer2D.drawFlow` lit la `flowMap` uniquement par `getNextCell`, sans connaître sa structure interne. L'écouteur de l'interrupteur dans `script.js` recopie son état dans `showFlow`. Le style (couleur, épaisseur, longueur) est dans `CONFIG.flow`.
 
-**Bouton « Nouveau terrain ».** Il génère un autre terrain, replace le cercle sur une case libre et efface la destination. `Game.newTerrain` annule d'abord les tweens en cours (un trajet interrompu ne continue pas sur l'ancien terrain), puis recrée le terrain, le renderer et le cercle. Les tweens et l'écoute des clics sont créés une seule fois dans le constructeur, pour ne pas dupliquer les écouteurs.
+**Bouton « Nouveau terrain ».** Il génère un autre terrain, replace le cercle sur une case libre et efface la destination. `newTerrain` (dans `script.js`) annule d'abord les tweens en cours (un trajet interrompu ne continue pas sur l'ancien terrain), puis recrée le terrain, le renderer et le cercle. Les tweens et l'écoute des clics sont créés une seule fois au démarrage, hors de `newTerrain`, pour ne pas dupliquer les écouteurs.
