@@ -1,7 +1,6 @@
 import TerrainGenerator from "./class/TerrainGenerator.js";
 import TerrainRenderer2D from "./class/TerrainRenderer2D.js";
 import CircleOnGrid from "./class/CircleOnGrid.js";
-import PointerInput from "./class/PointerInput.js";
 import Tweens from "./class/Tweens.js";
 import { CONFIG } from "./config.js";
 
@@ -94,7 +93,9 @@ function draw() {
 
 // Câblage : entrées, boutons et boucle
 newTerrain();
-new PointerInput(canvas, onPress);
+canvas.addEventListener("pointerdown", (event) => {
+  onPress({ x: event.clientX, y: event.clientY });
+});
 
 const flowToggle = document.getElementById("toggle-flow");
 flowToggle.addEventListener("change", () => {

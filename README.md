@@ -35,7 +35,6 @@ class/
   TerrainRenderer2D.js          dessin du terrain, de la destination et des flèches du flot, conversion cellule <-> canvas
   Circle.js                     cercle (position Vector2D, rayon, couleur)
   CircleOnGrid.js               hérite de Circle : mémorise sa cellule, se déplace avec les tweens
-  PointerInput.js               écoute des clics et touchers
   Vector2D.js                   vecteur 2D avec lerp (fourni)
   Tweens.js                     animations par interpolation (fourni)
 lib/
@@ -51,7 +50,6 @@ lib/
 | Grille et recherche de chemin | `AutomatonWithPathfinding` |
 | Dessin | `TerrainRenderer2D` |
 | Animation du trajet | `CircleOnGrid` (avec `Tweens`) |
-| Interactions | `PointerInput` |
 | Orchestration | `script.js` (fonctions, sans classe) |
 
 ## Personnalisations
@@ -60,4 +58,4 @@ Deux personnalisations, accessibles par les contrôles en haut à gauche.
 
 **Flèches du flot.** Un interrupteur affiche, sur chaque case accessible, une flèche orientée vers la case suivante du chemin. On voit ainsi la `flowMap` calculée par le BFS converger vers la destination en contournant les murs. `TerrainRenderer2D.drawFlow` lit la `flowMap` uniquement par `getNextCell`, sans connaître sa structure interne. L'écouteur de l'interrupteur dans `script.js` recopie son état dans `showFlow`. Le style (couleur, épaisseur, longueur) est dans `CONFIG.flow`.
 
-**Bouton « Nouveau terrain ».** Il génère un autre terrain, replace le cercle sur une case libre et efface la destination. `newTerrain` (dans `script.js`) annule d'abord les tweens en cours (un trajet interrompu ne continue pas sur l'ancien terrain), puis recrée le terrain, le renderer et le cercle. Les tweens et l'écoute des clics sont créés une seule fois au démarrage, hors de `newTerrain`, pour ne pas dupliquer les écouteurs.
+**Bouton « Nouveau terrain ».** Il génère un autre terrain, replace le cercle sur une case libre et efface la destination. `newTerrain` (dans `script.js`) annule d'abord les tweens en cours (un trajet interrompu ne continue pas sur l'ancien terrain), puis recrée le terrain, le renderer et le cercle. Les tweens et l'écouteur `pointerdown` sont créés une seule fois au démarrage, hors de `newTerrain`, pour ne pas dupliquer les écouteurs.
