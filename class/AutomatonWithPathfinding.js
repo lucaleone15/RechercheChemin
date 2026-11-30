@@ -12,11 +12,14 @@ export default class AutomatonWithPathfinding extends Automaton {
     return this.matrix.isValidIndex(row, col) && this.isAlive(row, col);
   }
 
+  isDiagonal(from, to) {
+    return from.row !== to.row && from.col !== to.col;
+  }
+
   canMoveBetween(from, to) {
     // En diagonale, les deux cases qui bordent le déplacement doivent être
     // libres, pour ne pas couper le coin d'un mur.
-    const isDiagonal = from.row !== to.row && from.col !== to.col;
-    if (!isDiagonal) return true;
+    if (!this.isDiagonal(from, to)) return true;
     return this.isFree(from.row, to.col) && this.isFree(to.row, from.col);
   }
 
@@ -27,7 +30,8 @@ export default class AutomatonWithPathfinding extends Automaton {
       .map(([nextRow, nextCol]) => ({ row: nextRow, col: nextCol }))
       .filter(
         (to) => this.isFree(to.row, to.col) && this.canMoveBetween(from, to),
-      );
+      )
+      .sort((a, b) => this.isDiagonal(from, a) - this.isDiagonal(from, b)); // côtés avant diagonales
   }
 
   initFlowMap() {
